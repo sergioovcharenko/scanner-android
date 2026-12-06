@@ -36,6 +36,7 @@ public class ScannerApp extends Application {
                 public void onProductConnect(int id) { connection = "Обладнання підключено"; }
                 public void onProductDisconnect(int id) { connection = "Обладнання відключено"; }
                 public void onProductChanged(int id) { connection = "Зміна обладнання; перевіряється"; }
+                public void onRemoteServerStateUpdated(dji.open.pilot.client.manager.ServerState state) { android.util.Log.i("ScannerSDK", "Remote service: " + String.valueOf(state)); }
                 public void onRemoteServerCompatibleError(IDJIError error) { registration = "Помилка сумісності сервера DJI: " + String.valueOf(error); }
                 public void onDatabaseDownloadProgress(long current, long total) { }
             });
