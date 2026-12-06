@@ -1,4 +1,4 @@
-name: Build Scanner 1.0 APK
+name: Build Scanner 1.1 APK
 on:
   workflow_dispatch:
   push:
@@ -20,10 +20,16 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: gradle --no-daemon assembleDebug
-      - run: cp app/build/outputs/apk/debug/app-debug.apk Scanner_1.0.apk
+      - name: Build diagnostics APK
+        env:
+          DJI_APP_KEY: ${{ secrets.DJI_APP_KEY }}
+        run: |
+          if [ -z "$DJI_APP_KEY" ]; then echo "::error::DJI_APP_KEY secret is missing"; exit 1; fi
+          gradle --no-daemon assembleDebug
+      - run: cp app/build/outputs/apk/debug/app-debug.apk Scanner_1.1.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Scanner_1.0_APK
-          path: Scanner_1.0.apk
+          name: Scanner_1.1_APK
+          path: Scanner_1.1.apk
           if-no-files-found: error
+          retention-days: 1
