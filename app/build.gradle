@@ -6,8 +6,8 @@ android {
   applicationId 'com.example.scanner'
   minSdk 24
   targetSdk 32
-  versionCode 2
-  versionName '1.1'
+  versionCode 3
+  versionName '1.1.1'
   multiDexEnabled true
   manifestPlaceholders = [DJI_APP_KEY: System.getenv('DJI_APP_KEY') ?: '']
   ndk { abiFilters 'arm64-v8a' }
@@ -23,6 +23,7 @@ android {
  }
 }
 dependencies {
+ implementation 'com.iqiyi.xcrash:xcrash-android-lib:3.1.0'
  implementation 'com.dji:dji-sdk-v5-aircraft:5.20.1'
  compileOnly 'com.dji:dji-sdk-v5-aircraft-provided:5.20.1'
  implementation 'androidx.appcompat:appcompat:1.6.1'
